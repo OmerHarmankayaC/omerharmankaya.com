@@ -81,12 +81,12 @@
       </div>
 
       <!-- Animation / Placeholder Side -->
-      <div class="anim-side scroll-reveal reveal" style="padding-top: clamp(40px, 8vh, 100px); width: 100%; max-width: 500px; margin: 0 auto; display: flex; justify-content: center;">
-        <div class="phone-mockup" style="position: sticky; top: 120px; width: 100%; max-width: 390px; aspect-ratio: 390/844; border: 14px solid #111; border-radius: 50px; box-shadow: 0 30px 60px rgba(0,0,0,0.8), inset 0 0 0 2px #333; background: #000; overflow: hidden;">
+      <div class="anim-side scroll-reveal reveal" style="padding-top: clamp(40px, 8vh, 100px); width: 100%; max-width: 500px; margin: 0 auto; display: flex; justify-content: center; align-items: flex-start;">
+        <div class="phone-mockup" style="height: calc(100vh - 160px); max-height: 844px; width: auto; max-width: 100%; aspect-ratio: 390/844; border: 14px solid #111; border-radius: 50px; box-shadow: 0 30px 60px rgba(0,0,0,0.8), inset 0 0 0 2px #333; background: #000; overflow: hidden; position: relative;">
           <!-- Dynamic Island -->
-          <div style="position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 120px; height: 35px; background: #111; border-radius: 20px; z-index: 10; pointer-events: none;"></div>
+          <div style="position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: clamp(80px, 30%, 120px); height: clamp(25px, 8%, 35px); background: #111; border-radius: 20px; z-index: 10; pointer-events: none;"></div>
           
-          <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;" src="proje_resim/Roomerang/figma/dist/index.html" allowfullscreen></iframe>
+          <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;" src="/roomerang-app/index.html" allowfullscreen></iframe>
         </div>
       </div>
     </section>
