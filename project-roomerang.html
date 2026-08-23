@@ -29,6 +29,134 @@
   
   .next-proj:hover .label { color: var(--ink); }
   .next-proj:hover h2 { color: #ffffff; transform: translateY(-10px); }
+
+  /* ---- Roomerang device mockup ---- */
+  /* Everything inside the screen is authored in iPhone points (390x844) and
+     scaled by --k, which JS sets from the rendered device width. */
+  .split-layout .anim-side { top: 56px; }
+  .anim-side { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 0; }
+
+  .device {
+    --k: 1;
+    position: relative;
+    height: min(calc(100vh - 130px), 880px);
+    aspect-ratio: 414 / 868;
+    width: auto;
+    max-width: 100%;
+    flex: none;
+    padding: calc(12px * var(--k));
+    border-radius: calc(68px * var(--k));
+    background: linear-gradient(145deg, #9a9aa4 0%, #3d3d45 13%, #1c1c21 50%, #3d3d45 87%, #9a9aa4 100%);
+    /* A black drop shadow is invisible on a black page, so the phone is lifted
+       off the background with a rim light and a soft ambient halo instead. */
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.16), inset 0 0 0 1px rgba(255,255,255,0.07);
+  }
+
+  .device::before {
+    content: "";
+    position: absolute;
+    inset: calc(-46px * var(--k));
+    border-radius: calc(114px * var(--k));
+    background: radial-gradient(closest-side, rgba(255,255,255,0.10), rgba(255,255,255,0) 72%);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .device-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: calc(56px * var(--k));
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .device-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 390px;
+    height: 844px;
+    display: flex;
+    flex-direction: column;
+    transform-origin: top left;
+    transform: scale(var(--k));
+    background: #fff;
+  }
+
+  /* Sits over the app the way iOS does; JS tints it to match the current
+     screen's header so the seam is invisible. */
+  .device-status {
+    flex: none;
+    height: 54px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 24px 0 32px;
+    background: #e5e7eb;
+    color: #000;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .device-time { line-height: 1; }
+  .device-island {
+    position: absolute;
+    left: 50%;
+    top: 11px;
+    transform: translateX(-50%);
+    width: 125px;
+    height: 37px;
+    border-radius: 19px;
+    background: #000;
+  }
+  .device-icons { display: flex; align-items: center; gap: 6px; }
+  .device-icons svg { fill: currentColor; display: block; }
+
+  .device-viewport {
+    flex: 1 1 auto;
+    width: 390px;
+    min-height: 0;
+    border: none;
+    display: block;
+    background: #fff;
+    color-scheme: light;
+  }
+
+  .device-home {
+    flex: none;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+  }
+  .device-home span { width: 140px; height: 5px; border-radius: 3px; background: rgba(0,0,0,0.32); }
+
+  .device-caption { max-width: 420px; text-align: center; }
+  .device-caption p { font-size: 0.78rem; line-height: 1.5; color: #A2A19B; margin: 0 0 8px; }
+  .device-actions { display: flex; justify-content: center; gap: 22px; }
+  .device-actions button,
+  .device-actions a {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.13em;
+    color: #A2A19B;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+  .device-actions button:hover,
+  .device-actions a:hover { color: var(--ink); }
+
+  @media (max-width: 950px) {
+    .device { height: auto; width: min(400px, 100%); }
+  }
 </style>
   <link rel="icon" type="image/png" href="favicon.png">
 </head>
@@ -48,7 +176,7 @@
         <h1>Roomerang</h1>
         <div class="proj-meta">
           <div class="col"><div class="label"><span class="tr">ROL</span><span class="en">ROLE</span></div><div class="val"><span class="tr">Tasarım & Dokümantasyon</span><span class="en">Design & Documentation</span></div></div>
-          <div class="col"><div class="label">PLATFORM</div><div class="val"><span class="tr">Masaüstü (Java)</span><span class="en">Desktop (Java)</span></div></div>
+          <div class="col"><div class="label">PLATFORM</div><div class="val"><span class="tr">Mobil</span><span class="en">Mobile</span></div></div>
           <div class="col"><div class="label"><span class="tr">YIL</span><span class="en">YEAR</span></div><div class="val">2026</div></div>
         </div>
       </div>
@@ -80,15 +208,44 @@
         </div>
       </div>
 
-      <!-- Animation / Placeholder Side -->
-      <div class="anim-side scroll-reveal reveal" style="padding-top: clamp(40px, 8vh, 100px); width: 100%; max-width: 500px; margin: 0 auto; display: flex; justify-content: center; align-items: flex-start;">
-        <div class="phone-mockup" style="height: calc(100vh - 160px); max-height: 844px; width: auto; max-width: 100%; aspect-ratio: 390/844; border: 14px solid #111; border-radius: 50px; box-shadow: 0 30px 60px rgba(0,0,0,0.8), inset 0 0 0 2px #333; background: #000; overflow: hidden; position: relative;">
-          <!-- Dynamic Island -->
-          <div style="position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: clamp(80px, 30%, 120px); height: clamp(25px, 8%, 35px); background: #111; border-radius: 20px; z-index: 10; pointer-events: none;"></div>
-          
-          <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;" src="/roomerang-app/index.html" allowfullscreen></iframe>
+      <!-- Prototype Side -->
+      <div class="anim-side scroll-reveal reveal">
+        <div class="device">
+          <div class="device-screen">
+            <!-- Fixed 390x844 iPhone coordinate space; scaled as one piece so the
+                 status bar, the prototype and the home indicator stay in proportion. -->
+            <div class="device-frame">
+              <div class="device-status" id="device-status">
+                <span class="device-time">9:41</span>
+                <span class="device-island"></span>
+                <span class="device-icons">
+                  <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+                  <svg width="17" height="12" viewBox="0 0 17 12" aria-hidden="true"><path d="M8.5 11.6 6.4 9.5a3 3 0 0 1 4.2 0l-2.1 2.1Zm0-4.6a5.6 5.6 0 0 0-4 1.6L3 7.1a7.8 7.8 0 0 1 11 0l-1.5 1.5a5.6 5.6 0 0 0-4-1.6Zm0-4.4A10.4 10.4 0 0 0 1.1 5.2L-.4 3.7a12.3 12.3 0 0 1 17.8 0l-1.5 1.5A10.4 10.4 0 0 0 8.5 2.6Z"/></svg>
+                  <svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x="0.6" y="0.6" width="23" height="11.8" rx="3.5" fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/><rect x="2.2" y="2.2" width="16" height="8.6" rx="2.2"/><path d="M25.2 4.5a2.1 2.1 0 0 1 0 4V4.5Z" opacity="0.4"/></svg>
+                </span>
+              </div>
+
+              <iframe id="roomerang-frame"
+                      class="device-viewport"
+                      src="/roomerang-app/index.html"
+                      title="Roomerang prototype"
+                      loading="lazy"></iframe>
+
+              <div class="device-home" id="device-home"><span></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="device-caption">
+          <p class="tr">Canlı prototip — tıklayarak gezin, menüden personel ekranlarına geç.</p>
+          <p class="en">Live prototype — click through it, and use the menu for the staff screens.</p>
+          <div class="device-actions">
+            <button type="button" id="proto-reset"><span class="tr">Başa dön</span><span class="en">Restart</span></button>
+            <a href="/roomerang-app/index.html" target="_blank" rel="noopener"><span class="tr">Tam ekran ↗</span><span class="en">Full screen ↗</span></a>
+          </div>
         </div>
       </div>
+
     </section>
 
     <div class="divider-image-wrap reveal scroll-reveal" style="margin-bottom: clamp(60px, 10vh, 120px);">
@@ -190,6 +347,123 @@
       btn.addEventListener('mouseenter', () => { btn.style.borderColor = 'var(--ink)'; btn.style.color = 'var(--ink)'; });
       btn.addEventListener('mouseleave', () => { btn.style.borderColor = 'var(--line)'; btn.style.color = 'var(--muted)'; });
     });
+  }
+
+  // ---- Roomerang prototype frame ----
+  const protoFrame = document.getElementById('roomerang-frame');
+  const protoDevice = document.querySelector('.device');
+  const protoStatus = document.getElementById('device-status');
+  const protoHome = document.getElementById('device-home');
+  const DEVICE_WIDTH = 414;  // 390pt screen + 12pt of bezel on each side
+  let protoScale = 1;
+
+  function fitProtoFrame() {
+    if (!protoDevice) return;
+    const width = protoDevice.getBoundingClientRect().width;
+    if (!width) return;
+    protoScale = width / DEVICE_WIDTH;
+    protoDevice.style.setProperty('--k', protoScale);
+  }
+
+  // iOS draws the status bar and the home indicator over the app itself, so
+  // borrow the current screen's own colours instead of faking a black band.
+  function syncDeviceChrome() {
+    const doc = protoFrame.contentDocument;
+    if (!doc || !protoStatus) return;
+    const view = protoFrame.contentWindow;
+    const header = doc.querySelector('header');
+    const surface = doc.querySelector('#root > div > div') || doc.body;
+
+    if (header) {
+      const headerStyle = view.getComputedStyle(header);
+      const headerBg = headerStyle.backgroundColor;
+      if (headerBg && headerBg !== 'rgba(0, 0, 0, 0)') {
+        protoStatus.style.background = headerBg;
+        // Take the header's own text colour rather than deriving one: Tailwind
+        // hands back oklch() strings that are not safe to parse as rgb.
+        protoStatus.style.color = headerStyle.color;
+      }
+    }
+
+    const surfaceBg = surface ? view.getComputedStyle(surface).backgroundColor : '';
+    if (protoHome && surfaceBg && surfaceBg !== 'rgba(0, 0, 0, 0)') {
+      protoHome.style.background = surfaceBg;
+    }
+  }
+
+  function findScrollableAncestor(el, doc) {
+    while (el && el !== doc.documentElement) {
+      if (el.scrollHeight - el.clientHeight > 1) {
+        const overflowY = protoFrame.contentWindow.getComputedStyle(el).overflowY;
+        if (overflowY === 'auto' || overflowY === 'scroll') return el;
+      }
+      el = el.parentElement;
+    }
+    return null;
+  }
+
+  function wireProtoFrame() {
+    const doc = protoFrame.contentDocument;
+    if (!doc) return;
+
+    syncDeviceChrome();
+    protoFrame.contentWindow.addEventListener('hashchange', () => {
+      // Let react-router mount the new screen before reading its colours.
+      setTimeout(syncDeviceChrome, 0);
+      setTimeout(syncDeviceChrome, 120);
+    });
+
+    // The prototype scrolls inside the phone, so the wheel would otherwise trap
+    // the page. Chain the scroll back out once the inner screen hits its edge.
+    doc.addEventListener('wheel', (e) => {
+      const scroller = findScrollableAncestor(e.target, doc);
+      if (scroller) {
+        const max = scroller.scrollHeight - scroller.clientHeight;
+        const goingUp = e.deltaY < 0;
+        const atEdge = goingUp ? scroller.scrollTop <= 0 : scroller.scrollTop >= max - 1;
+        if (!atEdge) return;
+      }
+      // 'instant' matters: html has scroll-behavior:smooth, which would turn
+      // every forwarded wheel tick into an animation.
+      window.scrollBy({ top: e.deltaY, behavior: 'instant' });
+      e.preventDefault();
+    }, { passive: false });
+
+    // Keep the custom cursor alive while the pointer is over the phone.
+    doc.addEventListener('mousemove', (e) => {
+      const box = protoFrame.getBoundingClientRect();
+      mouseX = box.left + e.clientX * protoScale;
+      mouseY = box.top + e.clientY * protoScale;
+    });
+    doc.addEventListener('mouseover', (e) => {
+      const hot = e.target.closest && e.target.closest('a, button, input, select, textarea, [role="button"]');
+      cursor.classList.toggle('hovered', !!hot);
+    });
+    doc.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
+  }
+
+  if (protoFrame) {
+    fitProtoFrame();
+    window.addEventListener('resize', fitProtoFrame);
+    // A hidden tab suspends ResizeObserver, so re-measure when it comes back.
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') fitProtoFrame();
+    });
+    if (window.ResizeObserver) {
+      // Kept on window so the observer is not collected while still observing.
+      window.protoDeviceObserver = new ResizeObserver(fitProtoFrame);
+      window.protoDeviceObserver.observe(protoDevice);
+    }
+
+    protoFrame.addEventListener('load', wireProtoFrame);
+    if (protoFrame.contentDocument && protoFrame.contentDocument.readyState === 'complete') wireProtoFrame();
+
+    const protoReset = document.getElementById('proto-reset');
+    if (protoReset) {
+      protoReset.addEventListener('click', () => {
+        protoFrame.contentWindow.location.replace(protoFrame.src);
+      });
+    }
   }
 
   // Roomerang Slider Logic
