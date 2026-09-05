@@ -4,7 +4,7 @@ Dil kuralı: Türkçe metinlerde 3. tekil şahıs, geçmiş zaman — "geliştir
 İngilizcede karşılığı: özne kullanmadan geçmiş zaman — "Built", "Designed", "Led".
 
 Sayfa sırası / "Sonraki Proje" döngüsü:
-**EPİAŞ Dashboard → RAG Assistant → Vera Finance → IEEE TEDU → Roomerang → Hospital DBMS → (başa)**
+**VARDİS → EPİAŞ Dashboard → RAG Assistant → Vera Finance → IEEE TEDU → Roomerang → Hospital DBMS → (başa)**
 
 ---
 ---
@@ -27,12 +27,17 @@ Sayfa sırası / "Sonraki Proje" döngüsü:
 
 ### Seçili İşler
 
-**1. EPİAŞ Dashboard**
+**1. VARDİS**
+- Etiketler: Kısıt Programlama · OR-Tools CP-SAT · FastAPI · PostgreSQL · React
+- Açıklama: Güvenlik personelinin haftalık vardiya çizelgesini kısıt programlamayla üreten web tabanlı karar destek aracı. Çizelge tam karşılanamadığında açığın nerede olduğunu gösterir.
+- Link: Projeyi İncele ↗
+
+**2. EPİAŞ Dashboard**
 - Etiketler: Veri & ML · Web · 2026
 - Açıklama: Türkiye elektrik piyasasının saatlik yük verisiyle çalışan talep tahmin sistemini geliştirdi. Veri hattını, LightGBM modellerini ve arayüzü uçtan uca kurdu; %2,19 MAPE ile resmî tahminin altında hata elde etti.
 - Link: Projeyi İncele ↗
 
-**2. RAG Assistant**
+**3. RAG Assistant**
 - Etiketler: Yapay Zekâ · Web · 2026
 - Açıklama: Doküman tabanlı bir soru-cevap asistanı geliştirdi. Embedding, vektör arama ve dil modeli katmanlarını yerel makinede çalışacak biçimde kurguladı; belgeler ve sorgular sistem dışına çıkmıyor.
 - Link: Projeyi İncele ↗
@@ -88,7 +93,37 @@ Sayfa sırası / "Sonraki Proje" döngüsü:
 
 ---
 
-## 3. EPİAŞ Dashboard (`project-epias.html`)
+## 3. VARDİS (`project-vardis.html`)
+
+### Künye
+- Başlık: VARDİS
+- ROL: Optimizasyon & Tam Yığın
+- PLATFORM: Web / CP-SAT
+- YIL: 2026
+- Butonlar: Canlı Demo ↗ (https://vardiya.omerharmankaya.com/) · Kaynak Kod ↗ (https://github.com/OmerHarmankayaC/Security)
+
+**Problem**
+Kesintisiz çalışan bir tesiste güvenlik çizelgesi hazırlamak, elle yapıldığında hem uzun sürer hem de kural ihlallerini gözden kaçırır. Yasal çalışma sınırları (günlük tavan, asgari dinlenme, haftalık saat sınırı, yıllık fazla çalışma kotası) ile yük adaleti, gece ve hafta sonu dengesi aynı anda gözetilmek zorundadır. Bu, endüstri mühendisliğinde personel çizelgeleme adıyla bilinen klasik bir yöneylem problemidir.
+
+**Yaklaşım**
+Problem saat ekseninde kuruldu: yasal sınırlar zorunlu kısıt, adalet ve tercihler ceza puanlı esnek hedef olarak modellendi ve Google OR-Tools CP-SAT ile çözüldü. Çözücü uygulama sunucusundan ayrı bir süreç olarak çalışır, ikisi yalnızca veritabanı üzerinden konuşur. Arayüz React ve TypeScript, servis katmanı FastAPI, veri PostgreSQL üzerinde.
+
+**Ayırt edici nokta**
+Araç, talep tam karşılanamadığında "çözüm yok" demez. Açığın hangi gün, hangi saat ve hangi görev noktasında oluştuğunu gösterir; çözüm öncesinde yapısal engelleri ayrıca raporlar. Çizelge üzerinde elle yapılan her değişiklikte hangi kuralın bozulduğunu anında bildirir. Amaç kararı devralmak değil, karar vereni desteklemekti.
+
+**Ölçüm**
+Altı kabul kriteri baştan tanımlandı ve referans donanımda ölçüldü. Kırk personellik bir haftanın ilk uygun çizelgesi 23 saniyede üretiliyor, zorunlu kural ihlali sıfır, elle düzenlemenin doğrulaması 0,23 saniye. Gece saati adaletinde eşik tutturulamadı; ölçüm bunun kadro değil arama süresi kaynaklı olduğunu gösteriyor ve sonuç olduğu gibi yayınlandı.
+
+**Notlar**
+Proje bir yaz stajı kapsamında yürütüldü ve tamamen üretilmiş örnek veriyle geliştirildi. Gösterim ortamı salt okunur çalışır, veri her gece yeniden üretilir. Kaynak kod ve dört kanonik doküman (proje tanımı, gereksinim belirtimi, tasarım dokümanı, backlog) açıktır.
+
+### Diğer
+- Video alt yazısı: gün ızgarası ve analiz ekranı
+- Sonraki Proje: SONRAKİ PROJE | EPİAŞ Dashboard ↗
+
+---
+
+## 4. EPİAŞ Dashboard (`project-epias.html`)
 
 ### Künye
 - Başlık: EPİAŞ Dashboard
@@ -112,7 +147,7 @@ Sistem yayına alındı ve saatlik güncellenmeye devam ediyor. Genel MAPE %2,19
 
 ---
 
-## 4. RAG Assistant (`project-rag.html`)
+## 5. RAG Assistant (`project-rag.html`)
 
 ### Künye
 - Başlık: RAG Assistant
@@ -220,7 +255,7 @@ Veri modelini tasarladı: varlıkları, tabloları, alanları ve tablolar arası
 ER modeli ve ilişkisel şema; randevu çakışması kontrolü, hasta geçmişi ve bölüm bazlı raporlama sorgularını karşılayacak biçimde tasarlandı.
 
 ### Diğer
-- Sonraki Proje: SONRAKİ PROJE | EPİAŞ Dashboard ↗
+- Sonraki Proje: SONRAKİ PROJE | VARDİS ↗
 
 ---
 ---
@@ -243,12 +278,17 @@ ER modeli ve ilişkisel şema; randevu çakışması kontrolü, hasta geçmişi 
 
 ### Selected Work
 
-**1. EPİAŞ Dashboard**
+**1. VARDİS**
+- Tags: Constraint Programming · OR-Tools CP-SAT · FastAPI · PostgreSQL · React
+- Description: A web-based decision support tool that generates weekly security shift schedules using constraint programming. Pinpoints coverage gaps whenever demand cannot be fully met.
+- Link: View Project ↗
+
+**2. EPİAŞ Dashboard**
 - Tags: Data & ML · Web · 2026
 - Description: Built a demand forecasting system running on hourly load data from the Turkish electricity market. Developed the pipeline, the LightGBM models, and the interface end to end, reaching 2.19% MAPE — below the error of the official forecast.
 - Link: View Project ↗
 
-**2. RAG Assistant**
+**3. RAG Assistant**
 - Tags: AI · Web · 2026
 - Description: Developed a document-based Q&A assistant. Designed the embedding, vector search, and language model layers to run on the local machine, so that documents and queries never leave the system.
 - Link: View Project ↗
@@ -304,7 +344,37 @@ ER modeli ve ilişkisel şema; randevu çakışması kontrolü, hasta geçmişi 
 
 ---
 
-## 3. EPİAŞ Dashboard (`project-epias.html`)
+## 3. VARDİS (`project-vardis.html`)
+
+### Credits
+- Title: VARDİS
+- ROLE: Optimization & Full Stack
+- PLATFORM: Web / CP-SAT
+- YEAR: 2026
+- Buttons: Live Demo ↗ (https://vardiya.omerharmankaya.com/) · Source Code ↗ (https://github.com/OmerHarmankayaC/Security)
+
+**Problem**
+Preparing security shift rosters manually for a 24/7 facility is both time-consuming and prone to overlooking rule violations. Legal working limits (daily ceilings, mandatory rest periods, weekly hour caps, annual overtime quotas) must be balanced simultaneously against fair workload distribution, night-shift, and weekend equity. This is a classic operations research problem known in industrial engineering as personnel scheduling.
+
+**Approach**
+Formulated the problem along an hourly time axis: modelled statutory limits as hard constraints, and equity metrics and preferences as penalized soft objectives, solved using Google OR-Tools CP-SAT. The solver runs as an isolated process decoupled from the application server, communicating solely via the database. Interface in React and TypeScript, service layer in FastAPI, and data on PostgreSQL.
+
+**Key Differentiator**
+The tool does not simply report "no solution" when demand cannot be fully satisfied. Instead, it pinpointed the exact day, hour, and post where gaps occur, while pre-run diagnostic checks flagged structural bottlenecks before solving. With every manual adjustment made on the schedule, it instantly reported which rule had been violated. The objective was not to replace human judgment, but to empower the decision maker.
+
+**Evaluation**
+Defined six acceptance criteria upfront and benchmarked them on reference hardware. Generated the first feasible weekly schedule for a 40-guard staff in 23 seconds with zero hard constraint violations, and validated manual edits in 0.23 seconds. The threshold for night-hour equity was not met; benchmarks indicated this stemmed from search time limits rather than staffing capacity, and the results were published transparently as measured.
+
+**Notes**
+Developed during a summer internship using entirely synthetic mock data. The demonstration environment runs read-only, with data regenerated nightly. Source code and four canonical documents (project charter, requirements specification, software design document, backlog) are publicly available.
+
+### Other
+- Video caption: day grid and analytics view
+- Next Project: NEXT PROJECT | EPİAŞ Dashboard ↗
+
+---
+
+## 4. EPİAŞ Dashboard (`project-epias.html`)
 
 ### Credits
 - Title: EPİAŞ Dashboard
@@ -328,7 +398,7 @@ The system went live and continues to update hourly. Overall MAPE was measured a
 
 ---
 
-## 4. RAG Assistant (`project-rag.html`)
+## 5. RAG Assistant (`project-rag.html`)
 
 ### Credits
 - Title: RAG Assistant
@@ -436,4 +506,4 @@ Designed the data model: the entities, tables, fields, and the relations between
 An ER model and a relational schema, designed to answer queries such as appointment conflict checks, patient history, and department-level reporting.
 
 ### Other
-- Next Project: NEXT PROJECT | EPİAŞ Dashboard ↗
+- Next Project: NEXT PROJECT | VARDİS ↗

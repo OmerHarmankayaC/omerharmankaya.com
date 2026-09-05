@@ -30,6 +30,7 @@ export default defineConfig(({ mode }) => {
           main: resolve(__dirname, 'index.html'),
           works: resolve(__dirname, 'works.html'),
           epias: resolve(__dirname, 'project-epias.html'),
+          vardis: resolve(__dirname, 'project-vardis.html'),
           rag: resolve(__dirname, 'project-rag.html'),
           vera: resolve(__dirname, 'project-vera.html'),
           ieee: resolve(__dirname, 'project-ieee.html'),
