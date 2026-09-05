@@ -368,26 +368,30 @@
   // iOS draws the status bar and the home indicator over the app itself, so
   // borrow the current screen's own colours instead of faking a black band.
   function syncDeviceChrome() {
-    const doc = protoFrame.contentDocument;
-    if (!doc || !protoStatus) return;
-    const view = protoFrame.contentWindow;
-    const header = doc.querySelector('header');
-    const surface = doc.querySelector('#root > div > div') || doc.body;
+    try {
+      const doc = protoFrame.contentDocument;
+      if (!doc || !protoStatus) return;
+      const view = protoFrame.contentWindow;
+      const header = doc.querySelector('header');
+      const surface = doc.querySelector('#root > div > div') || doc.body;
 
-    if (header) {
-      const headerStyle = view.getComputedStyle(header);
-      const headerBg = headerStyle.backgroundColor;
-      if (headerBg && headerBg !== 'rgba(0, 0, 0, 0)') {
-        protoStatus.style.background = headerBg;
-        // Take the header's own text colour rather than deriving one: Tailwind
-        // hands back oklch() strings that are not safe to parse as rgb.
-        protoStatus.style.color = headerStyle.color;
+      if (header) {
+        const headerStyle = view.getComputedStyle(header);
+        const headerBg = headerStyle.backgroundColor;
+        if (headerBg && headerBg !== 'rgba(0, 0, 0, 0)') {
+          protoStatus.style.background = headerBg;
+          // Take the header's own text colour rather than deriving one: Tailwind
+          // hands back oklch() strings that are not safe to parse as rgb.
+          protoStatus.style.color = headerStyle.color;
+        }
       }
-    }
 
-    const surfaceBg = surface ? view.getComputedStyle(surface).backgroundColor : '';
-    if (protoHome && surfaceBg && surfaceBg !== 'rgba(0, 0, 0, 0)') {
-      protoHome.style.background = surfaceBg;
+      const surfaceBg = surface ? view.getComputedStyle(surface).backgroundColor : '';
+      if (protoHome && surfaceBg && surfaceBg !== 'rgba(0, 0, 0, 0)') {
+        protoHome.style.background = surfaceBg;
+      }
+    } catch (e) {
+      // Ignore cross-origin / iframe access limitations
     }
   }
 
@@ -403,43 +407,47 @@
   }
 
   function wireProtoFrame() {
-    const doc = protoFrame.contentDocument;
-    if (!doc) return;
+    try {
+      const doc = protoFrame.contentDocument;
+      if (!doc) return;
 
-    syncDeviceChrome();
-    protoFrame.contentWindow.addEventListener('hashchange', () => {
-      // Let react-router mount the new screen before reading its colours.
-      setTimeout(syncDeviceChrome, 0);
-      setTimeout(syncDeviceChrome, 120);
-    });
+      syncDeviceChrome();
+      protoFrame.contentWindow.addEventListener('hashchange', () => {
+        // Let react-router mount the new screen before reading its colours.
+        setTimeout(syncDeviceChrome, 0);
+        setTimeout(syncDeviceChrome, 120);
+      });
 
-    // The prototype scrolls inside the phone, so the wheel would otherwise trap
-    // the page. Chain the scroll back out once the inner screen hits its edge.
-    doc.addEventListener('wheel', (e) => {
-      const scroller = findScrollableAncestor(e.target, doc);
-      if (scroller) {
-        const max = scroller.scrollHeight - scroller.clientHeight;
-        const goingUp = e.deltaY < 0;
-        const atEdge = goingUp ? scroller.scrollTop <= 0 : scroller.scrollTop >= max - 1;
-        if (!atEdge) return;
-      }
-      // 'instant' matters: html has scroll-behavior:smooth, which would turn
-      // every forwarded wheel tick into an animation.
-      window.scrollBy({ top: e.deltaY, behavior: 'instant' });
-      e.preventDefault();
-    }, { passive: false });
+      // The prototype scrolls inside the phone, so the wheel would otherwise trap
+      // the page. Chain the scroll back out once the inner screen hits its edge.
+      doc.addEventListener('wheel', (e) => {
+        const scroller = findScrollableAncestor(e.target, doc);
+        if (scroller) {
+          const max = scroller.scrollHeight - scroller.clientHeight;
+          const goingUp = e.deltaY < 0;
+          const atEdge = goingUp ? scroller.scrollTop <= 0 : scroller.scrollTop >= max - 1;
+          if (!atEdge) return;
+        }
+        // 'instant' matters: html has scroll-behavior:smooth, which would turn
+        // every forwarded wheel tick into an animation.
+        window.scrollBy({ top: e.deltaY, behavior: 'instant' });
+        e.preventDefault();
+      }, { passive: false });
 
-    // Keep the custom cursor alive while the pointer is over the phone.
-    doc.addEventListener('mousemove', (e) => {
-      const box = protoFrame.getBoundingClientRect();
-      mouseX = box.left + e.clientX * protoScale;
-      mouseY = box.top + e.clientY * protoScale;
-    });
-    doc.addEventListener('mouseover', (e) => {
-      const hot = e.target.closest && e.target.closest('a, button, input, select, textarea, [role="button"]');
-      cursor.classList.toggle('hovered', !!hot);
-    });
-    doc.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
+      // Keep the custom cursor alive while the pointer is over the phone.
+      doc.addEventListener('mousemove', (e) => {
+        const box = protoFrame.getBoundingClientRect();
+        mouseX = box.left + e.clientX * protoScale;
+        mouseY = box.top + e.clientY * protoScale;
+      });
+      doc.addEventListener('mouseover', (e) => {
+        const hot = e.target.closest && e.target.closest('a, button, input, select, textarea, [role="button"]');
+        cursor.classList.toggle('hovered', !!hot);
+      });
+      doc.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
+    } catch (e) {
+      // Ignore cross-origin / iframe access limitations
+    }
   }
 
   if (protoFrame) {
