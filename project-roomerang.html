@@ -9,14 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
-  .proj-hero { padding-top: clamp(100px, 15vh, 200px); padding-bottom: clamp(60px, 10vh, 100px); }
-  .proj-hero .wrap { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: nowrap; gap: 40px; }
-  .proj-hero h1 { font-weight: 300; font-size: clamp(3.5rem, 10vw, 9rem); line-height: 0.95; letter-spacing: -0.05em; text-transform: uppercase; margin-bottom: 0; }
-  .proj-meta { display: flex; gap: 40px; margin-bottom: 15px; }
-  .proj-meta .col .label { font-size: 0.65rem; color: var(--faint); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.1em; }
-  .proj-meta .col .val { font-size: 0.95rem; color: var(--ink); font-weight: 500; }
-  
-  .proj-content { padding: clamp(60px, 10vh, 120px) 0; }
+  .proj-content { padding: clamp(40px, 8vh, 100px) 0; }
   .proj-grid { display: grid; grid-template-columns: 300px 1fr; gap: 40px; margin-bottom: clamp(60px, 10vh, 100px); }
   @media(max-width: 800px) { .proj-grid { grid-template-columns: 1fr; gap: 20px; } }
   .proj-grid h3 { font-size: 1.5rem; font-weight: 300; color: var(--ink); margin-bottom: 20px; }
@@ -34,7 +27,7 @@
   /* Everything inside the screen is authored in iPhone points (390x844) and
      scaled by --k, which JS sets from the rendered device width. */
   .split-layout .anim-side { top: 56px; }
-  .anim-side { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 0; }
+  .anim-side { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 0; max-width: 100%; overflow: hidden; }
 
   .device {
     --k: 1;
@@ -47,8 +40,6 @@
     padding: calc(12px * var(--k));
     border-radius: calc(68px * var(--k));
     background: linear-gradient(145deg, #9a9aa4 0%, #3d3d45 13%, #1c1c21 50%, #3d3d45 87%, #9a9aa4 100%);
-    /* A black drop shadow is invisible on a black page, so the phone is lifted
-       off the background with a rim light and a soft ambient halo instead. */
     box-shadow: 0 0 0 1px rgba(255,255,255,0.16), inset 0 0 0 1px rgba(255,255,255,0.07);
   }
 
@@ -60,6 +51,23 @@
     background: radial-gradient(closest-side, rgba(255,255,255,0.10), rgba(255,255,255,0) 72%);
     z-index: -1;
     pointer-events: none;
+  }
+
+  @media (max-width: 768px) {
+    .anim-side {
+      width: 100%;
+      padding: 0;
+    }
+    .device {
+      height: auto;
+      width: min(340px, calc(100vw - 48px));
+      aspect-ratio: 414 / 868;
+      max-width: 100%;
+    }
+    .device::before {
+      inset: 0;
+      border-radius: calc(68px * var(--k));
+    }
   }
 
   .device-screen {

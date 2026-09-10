@@ -9,14 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
-  .proj-hero { padding-top: clamp(100px, 15vh, 200px); padding-bottom: clamp(60px, 10vh, 100px); }
-  .proj-hero .wrap { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: nowrap; gap: 40px; }
-  .proj-hero h1 { font-weight: 300; font-size: clamp(3.5rem, 10vw, 9rem); line-height: 0.95; letter-spacing: -0.05em; text-transform: uppercase; margin-bottom: 0; }
-  .proj-meta { display: flex; gap: 40px; margin-bottom: 15px; }
-  .proj-meta .col .label { font-size: 0.65rem; color: var(--faint); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.1em; }
-  .proj-meta .col .val { font-size: 0.95rem; color: var(--ink); font-weight: 500; }
-  
-  .proj-content { padding: clamp(60px, 10vh, 120px) 0; }
+  .proj-content { padding: clamp(40px, 8vh, 100px) 0; }
   .proj-grid { display: grid; grid-template-columns: 300px 1fr; gap: 40px; margin-bottom: clamp(60px, 10vh, 100px); }
   @media(max-width: 800px) { .proj-grid { grid-template-columns: 1fr; gap: 20px; } }
   .proj-grid h3 { font-size: 1.5rem; font-weight: 300; color: var(--ink); margin-bottom: 20px; }
@@ -29,6 +22,12 @@
   
   .next-proj:hover .label { color: var(--ink); }
   .next-proj:hover h2 { color: #ffffff; transform: translateY(-10px); }
+
+  .text-step { margin-bottom: 30vh; }
+  .text-step:last-child { margin-bottom: 10vh; }
+  @media (max-width: 950px) {
+    .text-step { margin-bottom: 36px !important; }
+  }
 </style>
   <link rel="icon" type="image/png" href="favicon.png">
 </head>
@@ -57,21 +56,21 @@
     <section class="proj-content wrap split-layout" style="margin-bottom: clamp(60px, 10vh, 120px);">
       <!-- Text Side -->
       <div class="text-side">
-        <div class="proj-grid scroll-reveal reveal" style="border-top: none; padding-top: 0; margin-bottom: 30vh;">
+        <div class="proj-grid scroll-reveal reveal text-step" style="border-top: none; padding-top: 0;">
           <div><h3 style="color: #ffffff;"><span class="tr">Kapsam</span><span class="en">Scope</span></h3></div>
           <div>
             <p class="tr">Bir hastanenin hasta, doktor, randevu, bölüm ve tıbbi kayıt verisini tutan ilişkisel veritabanı tasarımı. Grup projesi olarak yürütüldü.</p>
             <p class="en">A relational database design holding a hospital's patient, doctor, appointment, department, and medical record data. Carried out as a group project.</p>
           </div>
         </div>
-        <div class="proj-grid scroll-reveal reveal" style="border-top: 1px solid var(--line); padding-top: 40px; margin-bottom: 30vh;">
+        <div class="proj-grid scroll-reveal reveal text-step" style="border-top: 1px solid var(--line); padding-top: 40px;">
           <div><h3 style="color: #ffffff;"><span class="tr">Rol</span><span class="en">Role</span></h3></div>
           <div>
             <p class="tr">Veri modelini tasarladı: varlıkları, tabloları, alanları ve tablolar arası ilişkileri kurguladı. Normalizasyon ve bütünlük kısıtlarıyla aynı verinin farklı yerlerde çelişmeyeceği bir yapı oluşturdu.</p>
             <p class="en">Designed the data model: the entities, tables, fields, and the relations between them. Used normalisation and integrity constraints to build a structure in which the same data cannot contradict itself across the schema.</p>
           </div>
         </div>
-        <div class="proj-grid scroll-reveal reveal" style="border-top: 1px solid var(--line); padding-top: 40px; margin-bottom: 10vh;">
+        <div class="proj-grid scroll-reveal reveal text-step" style="border-top: 1px solid var(--line); padding-top: 40px;">
           <div><h3 style="color: #ffffff;"><span class="tr">Çıktı</span><span class="en">Outcome</span></h3></div>
           <div>
             <p class="tr">ER modeli ve ilişkisel şema; randevu çakışması kontrolü, hasta geçmişi ve bölüm bazlı raporlama sorgularını karşılayacak biçimde tasarlandı.</p>
@@ -196,7 +195,7 @@
         </style>
 
         <div class="db-mockup" id="db-mockup">
-          <div class="sr-only" style="position:absolute; left:-10000px; top:auto; width:1px; height:1px; overflow:hidden;">Interactive database explorer for Hospital DBMS schema.</div>
+          <div class="sr-only" style="position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;">Interactive database explorer for Hospital DBMS schema.</div>
           <div class="db-body">
             <div class="db-sidebar" id="db-sidebar" role="tablist" aria-label="Database tables"></div>
             <div class="db-main" id="db-main" role="tabpanel" aria-live="polite">

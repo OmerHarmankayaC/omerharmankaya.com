@@ -9,14 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
-  .proj-hero { padding-top: clamp(100px, 15vh, 200px); padding-bottom: clamp(60px, 10vh, 100px); }
-  .proj-hero .wrap { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: nowrap; gap: 40px; }
-  .proj-hero h1 { font-weight: 300; font-size: clamp(3.5rem, 10vw, 9rem); line-height: 0.95; letter-spacing: -0.05em; text-transform: uppercase; margin-bottom: 0; }
-  .proj-meta { display: flex; gap: 40px; margin-bottom: 15px; }
-  .proj-meta .col .label { font-size: 0.65rem; color: var(--faint); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.1em; }
-  .proj-meta .col .val { font-size: 0.95rem; color: var(--ink); font-weight: 500; }
-  
-  .proj-content { padding: clamp(60px, 10vh, 120px) 0; }
+  .proj-content { padding: clamp(40px, 8vh, 100px) 0; }
   .proj-grid { display: grid; grid-template-columns: 300px 1fr; gap: 40px; margin-bottom: clamp(60px, 10vh, 100px); }
   @media(max-width: 800px) { .proj-grid { grid-template-columns: 1fr; gap: 20px; } }
   .proj-grid h3 { font-size: 1.5rem; font-weight: 300; color: var(--ink); margin-bottom: 20px; }
@@ -34,30 +27,12 @@
   .text-block:first-child { border-top: none; padding-top: 0; }
   .text-block:last-child { margin-bottom: 0; }
 
-  .visit-site-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px 28px;
-    background: var(--ink);
-    color: var(--bg);
-    font-weight: 500;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    border-radius: 4px;
-    margin-top: 30px;
-    transition: background 0.3s, transform 0.3s;
-    text-decoration: none;
-  }
-  .visit-site-btn:hover {
-    background: #ffffff;
-    transform: translateY(-2px);
-  }
-
   .rag-image-container {
     width: 100%;
+    max-width: 100%;
     margin-top: 20px;
+    box-sizing: border-box;
+    overflow: hidden;
   }
   .rag-image-container img {
     width: 100%;
@@ -66,19 +41,9 @@
     box-shadow: 0 20px 40px rgba(0,0,0,0.5);
     border: 1px solid var(--line);
   }
-
-  /* Split Layout for detail pages */
-  .split-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: start;
-  }
-  @media (max-width: 950px) {
-    .split-layout {
-      display: flex;
-      flex-direction: column;
-      gap: 40px;
+  @media (max-width: 768px) {
+    .rag-image-container {
+      padding: 14px 10px !important;
     }
   }
 </style>
@@ -138,7 +103,7 @@
       </div>
 
       <!-- Image Side -->
-      <div class="anim-side scroll-reveal reveal" style="position: sticky; top: 120px;">
+      <div class="anim-side scroll-reveal reveal">
         <div class="rag-image-container" style="background: rgba(255,255,255,0.02); padding: 20px; border-radius: 8px; border: 1px solid var(--line);">
           <h4 style="color: #fff; font-weight: 400; margin-top: 0; margin-bottom: 5px;"><span class="tr">Şekil 1 — Yük eğrisi</span><span class="en">Figure 1 — Load curve</span></h4>
           

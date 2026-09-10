@@ -9,14 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
-  .proj-hero { padding-top: clamp(100px, 15vh, 200px); padding-bottom: clamp(60px, 10vh, 100px); }
-  .proj-hero .wrap { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: nowrap; gap: 40px; }
-  .proj-hero h1 { font-weight: 300; font-size: clamp(3.5rem, 10vw, 9rem); line-height: 0.95; letter-spacing: -0.05em; text-transform: uppercase; margin-bottom: 0; }
-  .proj-meta { display: flex; gap: 40px; margin-bottom: 15px; }
-  .proj-meta .col .label { font-size: 0.65rem; color: var(--faint); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.1em; }
-  .proj-meta .col .val { font-size: 0.95rem; color: var(--ink); font-weight: 500; }
-  
-  .proj-content { padding: clamp(60px, 10vh, 120px) 0; }
+  .proj-content { padding: clamp(40px, 8vh, 100px) 0; }
   .proj-grid { display: grid; grid-template-columns: 300px 1fr; gap: 40px; margin-bottom: clamp(60px, 10vh, 100px); }
   @media(max-width: 800px) { .proj-grid { grid-template-columns: 1fr; gap: 20px; } }
   .proj-grid h3 { font-size: 1.5rem; font-weight: 300; color: var(--ink); margin-bottom: 20px; }
@@ -71,26 +64,6 @@
     }
   }
 
-  .visit-site-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px 28px;
-    background: var(--ink);
-    color: var(--bg);
-    font-weight: 500;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    border-radius: 4px;
-    margin-top: 30px;
-    transition: background 0.3s, transform 0.3s;
-    text-decoration: none;
-  }
-  .visit-site-btn:hover {
-    background: #ffffff;
-    transform: translateY(-2px);
-  }
 </style>
   <link rel="icon" type="image/png" href="favicon.png">
 </head>

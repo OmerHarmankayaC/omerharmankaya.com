@@ -9,15 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
-  .proj-hero { padding-top: clamp(100px, 15vh, 200px); padding-bottom: clamp(60px, 10vh, 100px); }
-  .proj-hero .wrap { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: nowrap; gap: 40px; }
-  .proj-hero h1 { font-weight: 300; font-size: clamp(3.5rem, 10vw, 9rem); line-height: 0.95; letter-spacing: -0.05em; text-transform: uppercase; margin-bottom: 0; }
   .proj-hero .hero-subtitle { font-size: clamp(1rem, 1.8vw, 1.4rem); color: var(--muted); font-weight: 300; margin-top: 16px; margin-bottom: 0; line-height: 1.4; }
-  .proj-meta { display: flex; gap: 40px; margin-bottom: 15px; }
-  .proj-meta .col .label { font-size: 0.65rem; color: var(--faint); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.1em; }
-  .proj-meta .col .val { font-size: 0.95rem; color: var(--ink); font-weight: 500; }
   
-  .proj-content { padding: clamp(60px, 10vh, 120px) 0; }
+  .proj-content { padding: clamp(40px, 8vh, 100px) 0; }
   .proj-grid { display: grid; grid-template-columns: 300px 1fr; gap: 40px; margin-bottom: clamp(60px, 10vh, 100px); }
   @media(max-width: 800px) { .proj-grid { grid-template-columns: 1fr; gap: 20px; } }
   .proj-grid h3 { font-size: 1.5rem; font-weight: 300; color: var(--ink); margin-bottom: 20px; }
@@ -251,7 +245,10 @@
             
             <div class="metric-cards-grid">
               <div class="metric-card">
-                <div class="metric-num">23 sn</div>
+                <div class="metric-num">
+                  <span class="tr">23 sn</span>
+                  <span class="en">23s</span>
+                </div>
                 <div class="metric-desc"><span class="tr">İlk uygun çizelge (40 personel)</span><span class="en">First feasible roster (40 staff)</span></div>
               </div>
               <div class="metric-card">
@@ -259,7 +256,10 @@
                 <div class="metric-desc"><span class="tr">Zorunlu kural ihlali</span><span class="en">Hard rule violations</span></div>
               </div>
               <div class="metric-card">
-                <div class="metric-num">0,23 sn</div>
+                <div class="metric-num">
+                  <span class="tr">0,23 sn</span>
+                  <span class="en">0.23s</span>
+                </div>
                 <div class="metric-desc"><span class="tr">Elle düzenleme doğrulaması</span><span class="en">Manual edit validation</span></div>
               </div>
               <div class="metric-card">
@@ -281,7 +281,7 @@
       </div>
 
       <!-- Media Side (Sticky) -->
-      <div class="anim-side scroll-reveal reveal" style="position: sticky; top: 120px;">
+      <div class="anim-side scroll-reveal reveal">
         <div class="video-showcase-container">
           <video src="proje_resim/vardis/logo/gezinti.mp4" poster="proje_resim/vardis/logo/vardis-og.png" autoplay loop muted playsinline preload="metadata">
             Tarayıcınız video etiketini desteklemiyor.
