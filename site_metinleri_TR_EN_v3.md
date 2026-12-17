@@ -50,6 +50,7 @@ Sayfa sırası / "Sonraki Proje" döngüsü:
 - Buton: TÜMÜNÜ GÖR
 
 ### Deneyim
+- Junior AI Systems Engineer | SA İnovasyon | Eylül 2026 —
 - BT Stajyeri | BOTAŞ | Ağustos 2026
 - Planlama Departmanı Stajyeri | Akdaş Döküm | Temmuz 2026
 - Proje Öğrencisi | Microsoft Türkiye (Uzaktan) | Haziran 2026
@@ -301,6 +302,7 @@ ER modeli ve ilişkisel şema; randevu çakışması kontrolü, hasta geçmişi 
 - Button: VIEW ALL
 
 ### Experience
+- Junior AI Systems Engineer | SA İnovasyon | September 2026 —
 - IT Intern | BOTAŞ | August 2026
 - Planning Dept. Intern | Akdaş Döküm | July 2026
 - Project Student | Microsoft Turkey (Remote) | June 2026

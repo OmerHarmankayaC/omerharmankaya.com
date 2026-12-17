@@ -418,9 +418,9 @@ section { border-top: 1px solid var(--line); }
   .exp, .exp tbody, .exp tr, .exp td { display: block; width: 100%; }
   .exp tr { padding: 20px 8px; position: relative; }
   .exp td { padding: 0; border: none; }
-  .exp td.role { font-size: 1.1rem; margin-bottom: 4px; width: 100%; }
+  .exp td.role { font-size: 1.1rem; margin-bottom: 4px; width: 100%; padding-right: 130px; }
   .exp td.org { font-size: 0.95rem; color: var(--muted); display: block; margin-bottom: 0; width: 100%; }
-  .exp td.yr { text-align: left; position: absolute; top: 20px; right: 8px; font-size: 0.85rem; width: auto; }
+  .exp td.yr { text-align: right; position: absolute; top: 20px; right: 8px; font-size: 0.85rem; width: auto; max-width: 125px; }
 }
 
 /* ---- contact ---- */
@@ -525,13 +525,13 @@ html[lang="en"] .tr { display: none !important; }
 }
 .proj-hero h1 {
   font-weight: 300;
-  font-size: clamp(3.5rem, 10vw, 9rem);
+  font-size: clamp(3rem, 7.5vw, 7.2rem);
   line-height: 0.95;
   letter-spacing: -0.05em;
   text-transform: uppercase;
   margin-bottom: 0;
-  word-break: break-word;
-  overflow-wrap: break-word;
+  word-break: normal;
+  overflow-wrap: normal;
 }
 .proj-info-group {
   display: flex;
