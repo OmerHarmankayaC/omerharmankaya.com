@@ -4,46 +4,44 @@ My personal site. A landing page, a works index, and one page per project.
 
 **Live:** [omerharmankaya.com](https://www.omerharmankaya.com)
 
-Two of the project pages are not screenshots — they are wired to the running
-systems they describe:
+Two of the project pages are wired directly to the running systems they describe:
 
-- **LoadCast** — the electricity demand chart and accuracy table fetch live
-  from `loadcast.omerharmankaya.com/api/embed/*`, so the page shows the model's
-  current forecast against actual consumption rather than a saved image.
-- **Vera Q&A** — the widget posts questions through a serverless function
-  (`api/vera-qa.ts`) that adds a shared secret and forwards them to the RAG
-  backend, so the browser never holds the credential.
+- **EPİAŞ LoadCast** (`src/components/demos/EpiasLiveEmbed.jsx`) — the electricity demand chart and accuracy table fetch live from `loadcast.omerharmankaya.com/api/embed/*`, comparing the model's current hourly forecast against actual consumption.
+- **RAG Assistant** (`src/components/demos/RagLiveWidget.jsx`) — posts questions through a Vercel serverless function (`api/vera-qa.ts`) that attaches a shared secret and forwards requests to the local RAG backend so the browser never holds the credential.
 
-The whole site is bilingual (Turkish / English); the language switch sets
-`document.documentElement.lang` and the React islands re-render from it.
+The site is bilingual (Turkish / English); `LangContext` updates `document.documentElement.lang` and persists the selection in `localStorage`.
 
 ## Stack
 
-Multi-page static site built with Vite. Plain HTML and CSS for the pages, with
-React + Recharts mounted only where a chart or a widget needs it
-(`EpiasChart.jsx`, `EpiasTable.jsx`). Deployed on Vercel.
+Single-page React + Vite application deployed on Vercel, with self-hosted typography (`STIX Two Text`, `Instrument Sans`, `IBM Plex Mono`) and lazy-loaded Recharts for the live EPİAŞ embed.
 
 ```
-index.html                 landing
-works.html                 works index
-project-*.html             one page per project
-EpiasChart / EpiasTable    React islands, live LoadCast data
-qa-widget                  Vera Q&A widget
-api/vera-qa.ts             serverless proxy to the RAG backend
-styles.css                 global stylesheet
+index.html                 SPA entry & Open Graph metadata
+src/
+  App.jsx                  client router (/ , /works , /project-*)
+  context/LangContext.jsx  bilingual TR / EN state
+  data/                    bilingual copy & photographic/project media
+  components/              Bauhaus left rail, SVG posters, dither sphere, live demos
+  pages/                   HomePage, WorksPage, ProjectDetailPage, NotFoundPage
+  styles/                  design tokens, layout shell, component styles
+public/
+  roomerang-app/           standalone embedded Roomerang prototype
+  favicon.png, og-image.png, robots.txt, sitemap.xml
+api/
+  vera-qa.ts               serverless proxy to the RAG backend
+vercel.json                SPA rewrites, /api & /roomerang-app preservation, cache headers
 ```
 
 ## Development
 
 ```bash
 npm install
-npm run dev       # vite dev server, proxies /api/vera-qa to the RAG backend
-npm run build     # builds every page listed in vite.config.js
-npm run preview
+npm run dev       # Vite dev server, proxies /api/vera-qa to the RAG backend
+npm run build     # production bundle into dist/
+npm run preview   # local preview of dist/
 ```
 
-The Q&A widget needs two environment variables; without them the rest of the
-site still runs and only the widget is unavailable.
+The RAG Q&A widget uses two environment variables on Vercel (and `.env.local` in development); without them the rest of the site runs normally and only the live Q&A widget is unavailable.
 
 | Variable | Description |
 |---|---|
@@ -52,5 +50,4 @@ site still runs and only the widget is unavailable.
 
 ## Licence
 
-The code is here to be read. The written content, images, and CV are mine —
-please don't reuse them as your own.
+The code is here to be read. The written content, photographs, and CV are mine — please don't reuse them as your own.
