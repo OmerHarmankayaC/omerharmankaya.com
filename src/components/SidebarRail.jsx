@@ -188,8 +188,8 @@ export function SidebarRail({ currentPath, navigate }) {
         src={brandStamp}
         alt={SITE_COPY.name}
         className="rail-brand-stamp"
-        width={52}
-        height={37}
+        width={72}
+        height={51}
         decoding="async"
       />
     </a>
