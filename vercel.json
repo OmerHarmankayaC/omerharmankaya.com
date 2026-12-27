@@ -8,7 +8,7 @@
     { "source": "/roomerang-app/", "destination": "/roomerang-app/index.html" },
     { "source": "/roomerang-app/(.*)", "destination": "/roomerang-app/$1" },
     {
-      "source": "/((?!assets/|api/|roomerang-app(?:/|$)|favicon\\.png|og-image\\.png|robots\\.txt|sitemap\\.xml).*)",
+      "source": "/((?!assets/|api/|roomerang-app(?:/|$)|favicon(?:-128)?\\.png|apple-touch-icon\\.png|og-image\\.png|robots\\.txt|sitemap\\.xml).*)",
       "destination": "/index.html"
     }
   ],

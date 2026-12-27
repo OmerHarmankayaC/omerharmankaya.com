@@ -8,7 +8,7 @@
   min-height: 100dvh;
 }
 
-/* ---- Desktop Bauhaus Left Vertical Rail (ZERO "ÖH" monogram!) ---- */
+/* ---- Desktop Left Vertical Rail ---- */
 .left-rail {
   position: sticky;
   top: 0;
@@ -18,29 +18,33 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 28px 28px 24px;
+  padding: 26px 28px 24px;
   z-index: var(--z-rail);
 }
 
-.rail-dots-link {
+.rail-brand-link {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 4px 0;
   width: fit-content;
+  line-height: 0;
+  transition: transform var(--dur-fast) var(--ease-editorial), opacity var(--dur-fast) var(--ease-editorial);
 }
 
-.spot-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  display: inline-block;
-  flex-shrink: 0;
+.rail-brand-link:hover {
+  transform: translateY(-1px);
+  opacity: 0.9;
 }
 
-.spot-dot--vermilion { background: var(--vermilion); }
-.spot-dot--cobalt { background: var(--cobalt); }
-.spot-dot--ink { background: var(--ink); }
+.rail-brand-link:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.rail-brand-stamp {
+  width: 52px;
+  height: auto;
+  display: block;
+  user-select: none;
+}
 
 .rail-nav {
   display: flex;
@@ -308,9 +312,13 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 14px var(--pad-x);
+    padding: 12px var(--pad-x);
     background: var(--paper);
     border-bottom: 1px solid var(--ink);
+  }
+
+  .mobile-bar .rail-brand-stamp {
+    width: 42px;
   }
 
   .mobile-bar-actions {

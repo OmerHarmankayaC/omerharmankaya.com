@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLang } from '../context/LangContext';
 import { SITE_COPY } from '../data/content';
+import brandStamp from '../assets/brand-stamp.png';
 
 export function SidebarRail({ currentPath, navigate }) {
   const { lang, toggleLang, t } = useLang();
@@ -172,10 +173,10 @@ export function SidebarRail({ currentPath, navigate }) {
     { id: 'contact', href: '#contact', label: t(SITE_COPY.nav.contact) },
   ];
 
-  const renderDots = () => (
+  const renderBrandMark = () => (
     <a
       href="/"
-      className="rail-dots-link"
+      className="rail-brand-link"
       aria-label={SITE_COPY.name}
       onClick={(e) => {
         e.preventDefault();
@@ -183,9 +184,14 @@ export function SidebarRail({ currentPath, navigate }) {
         navigate('/');
       }}
     >
-      <span className="spot-dot spot-dot--vermilion" aria-hidden="true" />
-      <span className="spot-dot spot-dot--cobalt" aria-hidden="true" />
-      <span className="spot-dot spot-dot--ink" aria-hidden="true" />
+      <img
+        src={brandStamp}
+        alt={SITE_COPY.name}
+        className="rail-brand-stamp"
+        width={52}
+        height={37}
+        decoding="async"
+      />
     </a>
   );
 
@@ -204,9 +210,9 @@ export function SidebarRail({ currentPath, navigate }) {
 
   return (
     <>
-      {/* Desktop Bauhaus Left Vertical Rail — NO "ÖH" monogram */}
+      {/* Desktop Left Vertical Rail with personal distressed vermilion stamp */}
       <aside className="left-rail" aria-label={lang === 'tr' ? 'Ana gezinme' : 'Primary navigation'}>
-        {renderDots()}
+        {renderBrandMark()}
 
         <nav className="rail-nav" aria-label={lang === 'tr' ? 'Bölümler' : 'Sections'}>
           {navItems.map((item) => {
@@ -232,7 +238,7 @@ export function SidebarRail({ currentPath, navigate }) {
 
       {/* Mobile Compact Bar + Native <dialog> Swipe Drawer */}
       <header className="mobile-bar">
-        {renderDots()}
+        {renderBrandMark()}
         <div className="mobile-bar-actions">
           {renderLangToggle()}
           <button
@@ -262,7 +268,7 @@ export function SidebarRail({ currentPath, navigate }) {
         <div ref={scrollerRef} className="Drawer-scroller">
           <nav ref={sheetRef} className="Drawer-sheet" aria-label={lang === 'tr' ? 'Mobil gezinme' : 'Mobile navigation'}>
             <div className="drawer-top">
-              {renderDots()}
+              {renderBrandMark()}
               <button
                 type="button"
                 className="drawer-close"
